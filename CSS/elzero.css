@@ -1352,9 +1352,11 @@ a {
   flex-basis: 50%;
   display: flex;
   align-items: center;
+  text-align: center;
   justify-content: center;
   position: relative;
   z-index: 1;
+  animation: change-background 10s linear infinite;
 }
 .discount .image::before {
   content: "";
@@ -1366,14 +1368,54 @@ a {
   background-color: rgb(23 135 224 / 97%);
   z-index: -1;
 }
+@media (max-width: 991px) {
+  .discount .image {
+    flex-basis: 100%;
+  }
+}
 .discount .form {
   display: flex;
   align-items: center;
   justify-content: center;
   flex-basis: 50%;
 }
-
-
+@media (max-width: 991px) {
+  .discount .form {
+    flex-basis: 100%;
+  }
+}
+.discount .form .input {
+  display: block;
+  width: 100%;
+  margin-bottom: 25px;
+  padding: 15px;
+  border: none;
+  border-bottom: 1px solid #ccc;
+  background-color: #f9f9f9;
+  caret-color: var(--main-color);
+}
+.discount .form textarea.input {
+  resize: none;
+  height: 200px;
+}
+.discount .form .input:focus {
+  outline: none;
+}
+.discount .form [type="submit"] {
+  display: block;
+  width: 100%;
+  padding: 15px;
+  background-color: var(--main-color);
+  color: white;
+  font-weight: bold;
+  font-size: 20px;
+  border: none;
+  cursor: pointer;
+  transition: var(--main-transition-duration);
+}
+.discount .form [type="submit"]:hover {
+  background-color: var(--main-color-alt);
+}
 .discount .content {
   text-align: center;
   padding: 0 20px;
@@ -1456,6 +1498,15 @@ a {
     opacity: 0;
     width: 400px;
     height: 400px;
+  }
+}
+@keyframes change-background {
+  0%,
+  100% {
+    background-image: url('/imgs/discount-background1.jpg');
+  }
+  50% {
+    background-image: url('/imgs/discount-background2.jpg');
   }
 }
 /* End Animation */
